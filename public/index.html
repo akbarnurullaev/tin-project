@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Knight’s Last Stand</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="app">
+    <header class="topbar">
+        <div class="brand">🛡️ Knight’s Last Stand</div>
+
+        <div class="controls">
+            <select id="langSelect" aria-label="Language">
+                <option value="en">EN</option>
+                <option value="pl">PL</option>
+            </select>
+
+            <label class="toggle">
+                <input id="musicToggle" type="checkbox" checked/>
+                <span id="musicLabel">Music</span>
+            </label>
+
+            <label class="toggle">
+                <input id="sfxToggle" type="checkbox" checked/>
+                <span id="sfxLabel">SFX</span>
+            </label>
+        </div>
+    </header>
+
+    <!-- Screens -->
+    <main class="main">
+        <section id="screen-title" class="screen">
+            <h1 id="titleH1">Knight’s Last Stand</h1>
+            <p id="titleP">Survive the monster waves. Use WASD/Arrows to move. Space to attack.</p>
+
+            <div class="row">
+                <button id="btnStart" class="btn primary">Start</button>
+                <button id="btnHighscores" class="btn">High Scores</button>
+            </div>
+
+            <div class="help">
+                <div><b id="controlsTitle">Controls</b></div>
+                <ul>
+                    <li><span id="ctlMove">Move:</span> WASD / Arrow keys</li>
+                    <li><span id="ctlAttack">Attack:</span> Space</li>
+                    <li><span id="ctlPause">Pause:</span> P</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="screen-game" class="screen hidden">
+            <div class="hud">
+                <div><span id="hudHealth">Health</span>: <span id="healthVal">100</span></div>
+                <div><span id="hudScore">Score</span>: <span id="scoreVal">0</span></div>
+                <div><span id="hudLevel">Level</span>: <span id="levelVal">1</span></div>
+                <div class="spacer"></div>
+                <button id="btnQuit" class="btn small">Quit</button>
+            </div>
+
+            <canvas id="gameCanvas" width="900" height="520"></canvas>
+            <div id="pausedOverlay" class="overlay hidden">
+                <div class="overlayCard">
+                    <h2 id="pausedTitle">Paused</h2>
+                    <p id="pausedHint">Press P to resume.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-gameover" class="screen hidden">
+            <h2 id="gameoverH2">Game Over</h2>
+            <p><span id="finalScoreLabel">Your score</span>: <b id="finalScore">0</b></p>
+            <p><span id="finalLevelLabel">Level reached</span>: <b id="finalLevel">1</b></p>
+
+            <div class="row">
+                <input id="nameInput" class="input" maxlength="20" placeholder="Your name"/>
+                <button id="btnSubmitScore" class="btn primary">Submit</button>
+            </div>
+            <p id="submitError" class="error hidden"></p>
+
+            <div class="row">
+                <button id="btnRestart" class="btn primary">Play Again</button>
+                <button id="btnBackTitle" class="btn">Back to Title</button>
+            </div>
+
+            <div class="panel">
+                <h3 id="hsTitle">High Scores</h3>
+                <div id="hsTable"></div>
+                <div class="row">
+                    <button id="hsPrev" class="btn small">Prev</button>
+                    <div class="muted" id="hsPageInfo">Page 1</div>
+                    <button id="hsNext" class="btn small">Next</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-highscores" class="screen hidden">
+            <h2 id="hsOnlyTitle">High Scores</h2>
+            <div class="panel">
+                <div id="hsOnlyTable"></div>
+                <div class="row">
+                    <button id="hsOnlyPrev" class="btn small">Prev</button>
+                    <div class="muted" id="hsOnlyPageInfo">Page 1</div>
+                    <button id="hsOnlyNext" class="btn small">Next</button>
+                </div>
+            </div>
+            <div class="row">
+                <button id="btnBackFromHS" class="btn">Back</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="i18n.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
